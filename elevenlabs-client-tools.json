@@ -1,0 +1,176 @@
+{
+  "client_tools": [
+    {
+      "type": "client",
+      "name": "get_menu",
+      "description": "Get the restaurant menu, optionally filtered by category (Pizza, Salad, Burger, Appetizer, Pasta, Side, Dessert)",
+      "expects_response": true,
+      "response_timeout_secs": 5,
+      "parameters": [
+        {
+          "name": "category",
+          "type": "string",
+          "description": "Optional category to filter menu items (Pizza, Salad, Burger, Appetizer, Pasta, Side, Dessert)",
+          "required": false
+        }
+      ],
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+      },
+      "assignments": [],
+      "disable_interruptions": false,
+      "force_pre_tool_speech": "auto",
+      "tool_call_sound": null,
+      "tool_call_sound_behavior": "auto",
+      "execution_mode": "immediate"
+    },
+    {
+      "type": "client",
+      "name": "add_to_cart",
+      "description": "Add a food item to the shopping cart",
+      "expects_response": true,
+      "response_timeout_secs": 5,
+      "parameters": [
+        {
+          "name": "itemId",
+          "type": "number",
+          "description": "The ID of the menu item to add to cart",
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "description": "Quantity of items to add (default is 1)",
+          "required": false
+        }
+      ],
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+      },
+      "assignments": [],
+      "disable_interruptions": false,
+      "force_pre_tool_speech": "auto",
+      "tool_call_sound": null,
+      "tool_call_sound_behavior": "auto",
+      "execution_mode": "immediate"
+    },
+    {
+      "type": "client",
+      "name": "remove_from_cart",
+      "description": "Remove a specific item from the shopping cart",
+      "expects_response": true,
+      "response_timeout_secs": 5,
+      "parameters": [
+        {
+          "name": "itemId",
+          "type": "number",
+          "description": "The ID of the item to remove from cart",
+          "required": true
+        }
+      ],
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+      },
+      "assignments": [],
+      "disable_interruptions": false,
+      "force_pre_tool_speech": "auto",
+      "tool_call_sound": null,
+      "tool_call_sound_behavior": "auto",
+      "execution_mode": "immediate"
+    },
+    {
+      "type": "client",
+      "name": "get_cart",
+      "description": "Get the current shopping cart contents, item count, and total price",
+      "expects_response": true,
+      "response_timeout_secs": 5,
+      "parameters": [],
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+      },
+      "assignments": [],
+      "disable_interruptions": false,
+      "force_pre_tool_speech": "auto",
+      "tool_call_sound": null,
+      "tool_call_sound_behavior": "auto",
+      "execution_mode": "immediate"
+    },
+    {
+      "type": "client",
+      "name": "clear_cart",
+      "description": "Clear all items from the shopping cart",
+      "expects_response": true,
+      "response_timeout_secs": 5,
+      "parameters": [],
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+      },
+      "assignments": [],
+      "disable_interruptions": false,
+      "force_pre_tool_speech": "auto",
+      "tool_call_sound": null,
+      "tool_call_sound_behavior": "auto",
+      "execution_mode": "immediate"
+    },
+    {
+      "type": "client",
+      "name": "place_order",
+      "description": "Place an order with the current cart contents. Requires delivery address and payment method",
+      "expects_response": true,
+      "response_timeout_secs": 10,
+      "parameters": [
+        {
+          "name": "deliveryAddress",
+          "type": "string",
+          "description": "The delivery address for the order",
+          "required": true
+        },
+        {
+          "name": "paymentMethod",
+          "type": "string",
+          "description": "Payment method (credit card, debit card, cash, etc.)",
+          "required": true
+        },
+        {
+          "name": "specialInstructions",
+          "type": "string",
+          "description": "Optional special instructions for the order",
+          "required": false
+        }
+      ],
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+      },
+      "assignments": [],
+      "disable_interruptions": false,
+      "force_pre_tool_speech": "auto",
+      "tool_call_sound": null,
+      "tool_call_sound_behavior": "auto",
+      "execution_mode": "immediate"
+    },
+    {
+      "type": "client",
+      "name": "ask_about_screen",
+      "description": "Ask a question about what is currently visible on the kiosk screen. The client captures a screenshot and returns an answer.",
+      "expects_response": true,
+      "response_timeout_secs": 15,
+      "parameters": [
+        {
+          "name": "question",
+          "type": "string",
+          "description": "The user's question about the screen (e.g., 'what is the gray thing in the top left?')",
+          "required": true
+        }
+      ],
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+      },
+      "assignments": [],
+      "disable_interruptions": false,
+      "force_pre_tool_speech": "auto",
+      "tool_call_sound": null,
+      "tool_call_sound_behavior": "auto",
+      "execution_mode": "immediate"
+    }
+  ]
+}
